@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple task manager to organize daily tasks.">
+    <title>FocusFlow | To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app">
+        <header class="app-header">
+            <p class="eyebrow">YOUR PERSONAL TASK MANAGER</p>
+            <h1>Focus<span>Flow.</span></h1>
+            <p class="subtitle">One task at a time. Make today count.</p>
+        </header>
+
+        <section class="task-panel" aria-label="Task manager">
+            <form id="taskForm" class="task-form">
+                <label for="taskInput">Add a new task</label>
+                <div class="input-row">
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What do you need to do?"
+                        maxlength="200"
+                        required
+                    >
+                    <button type="submit" class="add-btn">+ Add</button>
+                </div>
+                <p id="formMessage" class="form-message" role="status"></p>
+            </form>
+
+            <div class="task-summary">
+                <div>
+                    <span class="summary-number" id="totalTasks">0</span>
+                    <span class="summary-label">Total</span>
+                </div>
+                <div>
+                    <span class="summary-number" id="pendingTasks">0</span>
+                    <span class="summary-label">Pending</span>
+                </div>
+                <div>
+                    <span class="summary-number" id="completedTasks">0</span>
+                    <span class="summary-label">Completed</span>
+                </div>
+            </div>
+
+            <div class="task-toolbar">
+                <h2>My Tasks</h2>
+                <label class="filter-label" for="taskFilter">
+                    Filter:
+                    <select id="taskFilter">
+                        <option value="all">All tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </label>
+            </div>
+
+            <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+            <p id="emptyMessage" class="empty-message">
+                No tasks yet. Add your first task above!
+            </p>
+
+            <div class="list-footer">
+                <span id="progressText">Let's get started!</span>
+                <button type="button" id="clearCompleted" class="clear-btn">
+                    Clear completed
+                </button>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            Your tasks are saved in this browser.
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
